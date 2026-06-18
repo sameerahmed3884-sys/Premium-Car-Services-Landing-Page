@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Luxury Premium Car Services — Chauffeur-driven excellence for weddings, corporate travel, and airport transfers." />
+  <title>AURUM | Luxury Premium Car Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0b;
+      --bg-elevated: #121214;
+      --bg-card: #18181b;
+      --gold: #c9a962;
+      --gold-light: #e8d5a3;
+      --gold-dim: rgba(201, 169, 98, 0.15);
+      --text: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --border: rgba(201, 169, 98, 0.2);
+      --font-display: "Cormorant Garamond", Georgia, serif;
+      --font-body: "Outfit", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1200px, 92vw);
+      margin: 0 auto;
+    }
+
+    /* ── NAV ── */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1.25rem 0;
+      transition: background 0.4s, padding 0.4s, box-shadow 0.4s;
+    }
+
+    .nav.scrolled {
+      background: rgba(10, 10, 11, 0.92);
+      backdrop-filter: blur(16px);
+      padding: 0.75rem 0;
+      box-shadow: 0 1px 0 var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+    }
+
+    .logo span { color: var(--text); font-weight: 400; }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      padding: 0.65rem 1.5rem;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold);
+      color: var(--bg);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(10,10,11,0.85) 0%, rgba(10,10,11,0.4) 50%, rgba(10,10,11,0.9) 100%),
+        url("https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=1920&q=80") center/cover no-repeat;
+      transform: scale(1.05);
+      animation: heroZoom 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes heroZoom {
+      from { transform: scale(1.05); }
+      to { transform: scale(1.12); }
+    }
+
+    .hero-grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 8rem 0 4rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      border: 1px solid var(--border);
+      background: var(--gold-dim);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 2rem;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero-badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 600;
+      line-height: 1.05;
+      max-width: 14ch;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-desc {
+      margin-top: 1.5rem;
+      max-width: 480px;
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 2rem;
+      background: var(--gold);
+      color: var(--bg);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(201, 169, 98, 0.35);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 2rem;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.2);
+      cursor: pointer;
+      transition: border-color 0.3s, color 0.3s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      animation: fadeUp 0.8s 0.4s ease both;
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 0.35rem;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 0; }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 4rem;
+    }
+
+    .section-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .section-sub {
+      margin-top: 1rem;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    /* ── SERVICES ── */
+    .services { background: var(--bg-elevated); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      position: relative;
+      padding: 2.5rem 2rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: transform 0.4s, border-color 0.4s;
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(201, 169, 98, 0.4);
+    }
+
+    .service-card:hover::before { opacity: 1; }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      color: var(--gold);
+      font-size: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      margin-bottom: 1rem;
+    }
+
+    .service-features {
+      list-style: none;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .service-features li {
+      padding: 0.35rem 0;
+      padding-left: 1rem;
+      position: relative;
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .service-features li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-size: 0.65rem;
+    }
+
+    /* ── STORY ── */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .story-text p {
+      color: var(--text-muted);
+      font-weight: 300;
+      margin-bottom: 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    .story-highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .story-highlight {
+      padding: 1.25rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+
+    .story-highlight strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--gold);
+      margin-bottom: 0.25rem;
+    }
+
+    .story-highlight span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .story-image img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+    }
+
+    /* ── PROCESS ── */
+    .process { background: var(--bg-elevated); }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      counter-reset: step;
+    }
+
+    .process-step {
+      position: relative;
+      padding: 2rem 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      counter-increment: step;
+    }
+
+    .process-step::before {
+      content: counter(step, decimal-leading-zero);
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+      opacity: 0.4;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .process-step h4 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .process-step p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    /* ── PACKAGES ── */
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .package-card {
+      padding: 2.5rem 2rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .package-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(201, 169, 98, 0.4);
+    }
+
+    .package-card.featured {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, rgba(201,169,98,0.08) 0%, var(--bg-card) 40%);
+    }
+
+    .package-badge {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .package-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .package-price {
+      font-family: var(--font-display);
+      font-size: 2.25rem;
+      color: var(--gold);
+      margin-bottom: 0.25rem;
+    }
+
+    .package-price span {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-family: var(--font-body);
+    }
+
+    .package-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+
+    .package-list {
+      list-style: none;
+      flex: 1;
+      margin-bottom: 2rem;
+    }
+
+    .package-list li {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      padding: 0.5rem 0;
+      padding-left: 1.25rem;
+      position: relative;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .package-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-size: 0.75rem;
+    }
+
+    .package-card .btn-ghost,
+    .package-card .btn-primary {
+      width: 100%;
+      justify-content: center;
+    }
+
+    /* ── AMENITIES ── */
+    .amenities { background: var(--bg-elevated); }
+
+    .amenities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .amenity-item {
+      display: flex;
+      gap: 1rem;
+      padding: 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+
+    .amenity-icon {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gold-dim);
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+
+    .amenity-item h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .amenity-item p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    /* ── FLEET ── */
+    .fleet-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .fleet-card {
+      position: relative;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .fleet-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .fleet-card:hover img { transform: scale(1.08); }
+
+    .fleet-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,10,11,0.95) 0%, transparent 60%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+    }
+
+    .fleet-name {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 600;
+    }
+
+    .fleet-type {
+      font-size: 0.75rem;
+      color: var(--gold);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-top: 0.25rem;
+    }
+
+    .fleet-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      margin-top: 0.75rem;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .fleet-specs span::before {
+      content: "• ";
+      color: var(--gold);
+    }
+
+    .fleet-card.featured {
+      grid-column: span 2;
+      grid-row: span 2;
+      aspect-ratio: auto;
+    }
+
+    /* ── WHY US ── */
+    .why { background: var(--bg-elevated); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .why-image {
+      position: relative;
+    }
+
+    .why-image img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+    }
+
+    .why-image::after {
+      content: "";
+      position: absolute;
+      inset: 1.5rem;
+      border: 1px solid var(--gold);
+      pointer-events: none;
+    }
+
+    .why-list { list-style: none; }
+
+    .why-list li {
+      display: flex;
+      gap: 1.25rem;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .why-num {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      opacity: 0.5;
+      line-height: 1;
+    }
+
+    .why-list h4 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .why-list p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .testimonial {
+      padding: 2rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+
+    .stars { color: var(--gold); letter-spacing: 0.15em; margin-bottom: 1rem; }
+
+    .testimonial blockquote {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-style: italic;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .author-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--gold-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .author-name { font-weight: 600; font-size: 0.9rem; }
+    .author-role { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* ── CTA ── */
+    .cta {
+      position: relative;
+      padding: 5rem 0;
+      overflow: hidden;
+    }
+
+    .cta-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(201,169,98,0.12), rgba(10,10,11,0.95)),
+        url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1920&q=80") center/cover;
+    }
+
+    .cta-inner {
+      position: relative;
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .cta h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 1rem;
+    }
+
+    .cta p {
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    /* ── CONTACT ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 4rem;
+    }
+
+    .contact-info h3 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact-detail {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .contact-detail strong {
+      display: block;
+      color: var(--gold);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+      width: 100%;
+      padding: 1rem 1.25rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .contact-form input:focus,
+    .contact-form select:focus,
+    .contact-form textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .contact-form textarea { min-height: 120px; resize: vertical; }
+
+    .contact-form select { cursor: pointer; }
+    .contact-form option { background: var(--bg-card); }
+
+    .contact-hours {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+
+    .contact-hours h4 {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-hours p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    .coverage-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .coverage-tag {
+      padding: 0.4rem 0.9rem;
+      font-size: 0.75rem;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── FAQ ── */
+    .faq { background: var(--bg-elevated); }
+
+    .faq-list {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-question {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.5rem 0;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      text-align: left;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .faq-question:hover { color: var(--gold); }
+
+    .faq-icon {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      color: var(--gold);
+      font-size: 1.25rem;
+      transition: transform 0.3s;
+    }
+
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    .faq-answer p {
+      padding-bottom: 1.5rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    .faq-item.open .faq-answer { max-height: 200px; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 3rem 0 2rem;
+      border-top: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── REVEAL ANIMATION ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .fleet-grid { grid-template-columns: 1fr 1fr; }
+      .fleet-card.featured { grid-column: span 2; grid-row: span 1; aspect-ratio: 16/9; }
+      .why-grid, .story-grid { grid-template-columns: 1fr; }
+      .testimonials-grid, .packages-grid, .amenities-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .menu-toggle { display: block; }
+
+      .nav.open .nav-links {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(10,10,11,0.98);
+        padding: 2rem;
+        gap: 1.5rem;
+      }
+
+      .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+      .fleet-grid { grid-template-columns: 1fr; }
+      .fleet-card.featured { grid-column: span 1; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr; }
+      .story-highlights { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#" class="logo">AURUM <span>Motors</span></a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#fleet">Fleet</a></li>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta">Book Now</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grain"></div>
+    <div class="container hero-content">
+      <div class="hero-badge">Luxury Premium Car Services</div>
+      <h1>Where <em>Elegance</em> Meets the Road</h1>
+      <p class="hero-desc">
+        Since 2015, AURUM Motors has been Pakistan's premier luxury chauffeur service — offering
+        Rolls-Royce, Mercedes, BMW and more for weddings, corporate travel, airport VIP transfers,
+        and exclusive events. Every journey includes a trained chauffeur, complimentary refreshments,
+        and white-glove attention from booking to drop-off.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Reserve Your Ride →</a>
+        <a href="#fleet" class="btn-ghost">Explore Fleet</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">500+</div>
+          <div class="stat-label">Luxury Events</div>
+        </div>
+        <div>
+          <div class="stat-num">50+</div>
+          <div class="stat-label">Premium Vehicles</div>
+        </div>
+        <div>
+          <div class="stat-num">10+</div>
+          <div class="stat-label">Years of Excellence</div>
+        </div>
+        <div>
+          <div class="stat-num">98%</div>
+          <div class="stat-label">Client Satisfaction</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Our Story -->
+  <section id="story">
+    <div class="container">
+      <div class="story-grid">
+        <div class="story-text reveal">
+          <div class="section-tag">Our Story</div>
+          <h2 class="section-title" style="text-align:left;margin-bottom:1.5rem;">A Legacy of Luxury on Every Mile</h2>
+          <p>
+            Founded in Lahore in 2015, AURUM Motors began with a single Rolls-Royce Phantom and a vision:
+            to bring world-class chauffeur services to Pakistan's most discerning clients. Today we operate
+            across Lahore, Karachi, and Islamabad with a fleet of 50+ premium vehicles.
+          </p>
+          <p>
+            Our team of 40+ professionally trained chauffeurs undergo rigorous background checks, etiquette
+            training, and defensive driving certification. We partner with five-star hotels, wedding planners,
+            and corporate firms to deliver seamless luxury transport — every single time.
+          </p>
+          <div class="story-highlights">
+            <div class="story-highlight">
+              <strong>2015</strong>
+              <span>Founded in Lahore</span>
+            </div>
+            <div class="story-highlight">
+              <strong>3 Cities</strong>
+              <span>Nationwide Coverage</span>
+            </div>
+            <div class="story-highlight">
+              <strong>40+</strong>
+              <span>Elite Chauffeurs</span>
+            </div>
+            <div class="story-highlight">
+              <strong>15 min</strong>
+              <span>Avg. Response Time</span>
+            </div>
+          </div>
+        </div>
+        <div class="story-image reveal">
+          <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800&q=80" alt="Luxury car interior" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Our Services</div>
+        <h2 class="section-title">Crafted for Every Occasion</h2>
+        <p class="section-sub">From red-carpet arrivals to seamless business travel — we redefine luxury on wheels.</p>
+      </div>
+      <div class="services-grid">
+        <article class="service-card reveal">
+          <div class="service-icon">◈</div>
+          <h3>Wedding Chauffeur</h3>
+          <p>Turn your baraat and rukhsati into a cinematic arrival with our signature wedding fleet packages.</p>
+          <ul class="service-features">
+            <li>Floral & ribbon decoration included</li>
+            <li>Bridal suite with privacy partition</li>
+            <li>Multi-car convoy coordination</li>
+            <li>Red carpet rollout on request</li>
+          </ul>
+        </article>
+        <article class="service-card reveal">
+          <div class="service-icon">✈</div>
+          <h3>Airport Transfers</h3>
+          <p>VIP meet-and-greet at Allama Iqbal, Jinnah, and Islamabad airports with live flight tracking.</p>
+          <ul class="service-features">
+            <li>60 min complimentary wait time</li>
+            <li>Name board at arrivals hall</li>
+            <li>Luggage assistance included</li>
+            <li>Inter-city transfers available</li>
+          </ul>
+        </article>
+        <article class="service-card reveal">
+          <div class="service-icon">◆</div>
+          <h3>Corporate Travel</h3>
+          <p>Dedicated account managers and monthly invoicing for businesses that demand reliability.</p>
+          <ul class="service-features">
+            <li>NDA-signed chauffeurs available</li>
+            <li>Multi-city roadshows & delegations</li>
+            <li>Corporate rate contracts</li>
+            <li>Real-time GPS trip tracking</li>
+          </ul>
+        </article>
+        <article class="service-card reveal">
+          <div class="service-icon">★</div>
+          <h3>Special Events</h3>
+          <p>From film premieres to private dinners — make an entrance that commands attention.</p>
+          <ul class="service-features">
+            <li>Hourly & full-day hire options</li>
+            <li>Security escort coordination</li>
+            <li>Custom route planning</li>
+            <li>Photography-friendly staging</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="process" id="process">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">How It Works</div>
+        <h2 class="section-title">Book in Minutes, Travel in Style</h2>
+        <p class="section-sub">Our streamlined booking process ensures a flawless experience from first call to final destination.</p>
+      </div>
+      <div class="process-steps">
+        <div class="process-step reveal">
+          <h4>Request a Quote</h4>
+          <p>Fill out our form or call our 24/7 concierge. Share your date, route, vehicle preference, and any special requests.</p>
+        </div>
+        <div class="process-step reveal">
+          <h4>Confirm & Customize</h4>
+          <p>Receive a detailed quote within 2 hours. Customize decorations, refreshments, routes, and chauffeur briefing.</p>
+        </div>
+        <div class="process-step reveal">
+          <h4>Chauffeur Assignment</h4>
+          <p>48 hours before your trip, we assign your chauffeur and share vehicle details, contact number, and live tracking link.</p>
+        </div>
+        <div class="process-step reveal">
+          <h4>Enjoy the Journey</h4>
+          <p>Your chauffeur arrives 15 minutes early. Sit back in climate-controlled comfort with Wi-Fi, water, and premium amenities.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fleet -->
+  <section id="fleet">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Premium Fleet</div>
+        <h2 class="section-title">The Finest Automobiles</h2>
+        <p class="section-sub">Hand-selected luxury vehicles maintained to the highest standards of excellence.</p>
+      </div>
+      <div class="fleet-grid">
+        <div class="fleet-card featured reveal">
+          <img src="https://images.unsplash.com/photo-1617531653332-bd46c24f2068?w=1200&q=80" alt="Rolls-Royce Phantom" loading="lazy" />
+          <div class="fleet-overlay">
+            <div class="fleet-name">Rolls-Royce Phantom</div>
+            <div class="fleet-type">Flagship Sedan</div>
+            <div class="fleet-specs">
+              <span>4 Passengers</span>
+              <span>Starlight Headliner</span>
+              <span>Champagne Cooler</span>
+            </div>
+          </div>
+        </div>
+        <div class="fleet-card reveal">
+          <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?w=600&q=80" alt="Mercedes S-Class" loading="lazy" />
+          <div class="fleet-overlay">
+            <div class="fleet-name">Mercedes S-Class</div>
+            <div class="fleet-type">Executive Sedan</div>
+            <div class="fleet-specs">
+              <span>4 Passengers</span>
+              <span>Massage Seats</span>
+              <span>Burmester Audio</span>
+            </div>
+          </div>
+        </div>
+        <div class="fleet-card reveal">
+          <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=600&q=80" alt="BMW 7 Series" loading="lazy" />
+          <div class="fleet-overlay">
+            <div class="fleet-name">BMW 7 Series</div>
+            <div class="fleet-type">Luxury Sedan</div>
+            <div class="fleet-specs">
+              <span>4 Passengers</span>
+              <span>Rear Entertainment</span>
+              <span>Panoramic Roof</span>
+            </div>
+          </div>
+        </div>
+        <div class="fleet-card reveal">
+          <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=600&q=80" alt="Range Rover" loading="lazy" />
+          <div class="fleet-overlay">
+            <div class="fleet-name">Range Rover Autobiography</div>
+            <div class="fleet-type">Premium SUV</div>
+            <div class="fleet-specs">
+              <span>5 Passengers</span>
+              <span>All-Terrain</span>
+              <span>Rear Privacy Glass</span>
+            </div>
+          </div>
+        </div>
+        <div class="fleet-card reveal">
+          <img src="https://images.unsplash.com/photo-1580274455191-ef1c9f8d8b3c?w=600&q=80" alt="Bentley Continental" loading="lazy" />
+          <div class="fleet-overlay">
+            <div class="fleet-name">Bentley Continental GT</div>
+            <div class="fleet-type">Grand Tourer</div>
+            <div class="fleet-specs">
+              <span>2 Passengers</span>
+              <span>Handcrafted Interior</span>
+              <span>Coupe Style</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Us -->
+  <section class="why" id="about">
+    <div class="container">
+      <div class="why-grid">
+        <div class="why-image reveal">
+          <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=800&q=80" alt="Professional chauffeur" loading="lazy" />
+        </div>
+        <div>
+          <div class="section-tag reveal">Why AURUM</div>
+          <h2 class="section-title reveal" style="text-align:left;margin-bottom:2rem;">The Gold Standard in Luxury Transport</h2>
+          <ul class="why-list">
+            <li class="reveal">
+              <span class="why-num">01</span>
+              <div>
+                <h4>Elite Chauffeurs</h4>
+                <p>Immaculately dressed, extensively trained professionals who prioritize your comfort and privacy.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="why-num">02</span>
+              <div>
+                <h4>Impeccable Fleet</h4>
+                <p>Every vehicle is detailed before each journey and maintained to showroom condition.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="why-num">03</span>
+              <div>
+                <h4>White-Glove Service</h4>
+                <p>Personalized itineraries, complimentary Evian water, premium tissues, phone chargers, and Wi-Fi in every vehicle.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="why-num">04</span>
+              <div>
+                <h4>Fully Insured & Licensed</h4>
+                <p>All vehicles carry comprehensive insurance. Chauffeurs hold valid commercial licenses and undergo annual safety audits.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Packages -->
+  <section id="packages">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Packages & Pricing</div>
+        <h2 class="section-title">Transparent Luxury, Tailored to You</h2>
+        <p class="section-sub">Starting rates for popular services. Final pricing depends on date, duration, and customization. No hidden fees.</p>
+      </div>
+      <div class="packages-grid">
+        <article class="package-card reveal">
+          <div class="package-badge">Most Popular</div>
+          <h3>Wedding Essential</h3>
+          <div class="package-price">PKR 85,000 <span>/ day</span></div>
+          <p class="package-desc">Perfect for baraat, rukhsati, and couple portraits. Mercedes S-Class or BMW 7 Series.</p>
+          <ul class="package-list">
+            <li>8 hours chauffeur service</li>
+            <li>Floral decoration & ribbons</li>
+            <li>Just Married signage</li>
+            <li>Red carpet rollout</li>
+            <li>Complimentary champagne (non-alcoholic)</li>
+            <li>Backup vehicle on standby</li>
+          </ul>
+          <a href="#contact" class="btn-ghost">Get Quote →</a>
+        </article>
+        <article class="package-card featured reveal">
+          <div class="package-badge">Signature Experience</div>
+          <h3>Royal Wedding</h3>
+          <div class="package-price">PKR 250,000 <span>/ day</span></div>
+          <p class="package-desc">The ultimate wedding statement with Rolls-Royce Phantom and full convoy coordination.</p>
+          <ul class="package-list">
+            <li>Rolls-Royce Phantom (12 hours)</li>
+            <li>2 escort vehicles included</li>
+            <li>Premium floral & LED lighting</li>
+            <li>Dedicated wedding coordinator</li>
+            <li>Bridal suite privacy partition</li>
+            <li>Professional photo staging</li>
+            <li>Priority 24/7 hotline</li>
+          </ul>
+          <a href="#contact" class="btn-primary">Book Royal Package →</a>
+        </article>
+        <article class="package-card reveal">
+          <div class="package-badge">Business Class</div>
+          <h3>Corporate Hourly</h3>
+          <div class="package-price">PKR 12,000 <span>/ hour</span></div>
+          <p class="package-desc">Executive transport for meetings, airport runs, and client entertainment across the city.</p>
+          <ul class="package-list">
+            <li>Mercedes S-Class or equivalent</li>
+            <li>Minimum 3-hour booking</li>
+            <li>Wi-Fi & charging ports</li>
+            <li>Newspapers & refreshments</li>
+            <li>Monthly invoicing available</li>
+            <li>GPS live tracking link</li>
+          </ul>
+          <a href="#contact" class="btn-ghost">Get Quote →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Amenities -->
+  <section class="amenities">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Included in Every Ride</div>
+        <h2 class="section-title">Premium Amenities as Standard</h2>
+        <p class="section-sub">We believe luxury is in the details. Every AURUM journey includes these complimentary features.</p>
+      </div>
+      <div class="amenities-grid">
+        <div class="amenity-item reveal">
+          <div class="amenity-icon">❄</div>
+          <div>
+            <h4>Climate Control</h4>
+            <p>Pre-cooled or heated cabin set to your preference before you step in.</p>
+          </div>
+        </div>
+        <div class="amenity-item reveal">
+          <div class="amenity-icon">📶</div>
+          <div>
+            <h4>High-Speed Wi-Fi</h4>
+            <p>Stay connected with complimentary 4G hotspot in all executive and flagship vehicles.</p>
+          </div>
+        </div>
+        <div class="amenity-item reveal">
+          <div class="amenity-icon">💧</div>
+          <div>
+            <h4>Refreshments</h4>
+            <p>Evian water, premium tissues, mints, and phone charging cables (Lightning & USB-C).</p>
+          </div>
+        </div>
+        <div class="amenity-item reveal">
+          <div class="amenity-icon">🎵</div>
+          <div>
+            <h4>Premium Audio</h4>
+            <p>Burmester, Bang & Olufsen, or equivalent sound systems with your music via Bluetooth.</p>
+          </div>
+        </div>
+        <div class="amenity-item reveal">
+          <div class="amenity-icon">🛡</div>
+          <div>
+            <h4>Safety First</h4>
+            <p>GPS tracking, dashcams, first-aid kits, and fire extinguishers in every vehicle.</p>
+          </div>
+        </div>
+        <div class="amenity-item reveal">
+          <div class="amenity-icon">👔</div>
+          <div>
+            <h4>Professional Chauffeur</h4>
+            <p>Formal attire, white gloves on request, discreet and courteous at all times.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section>
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Testimonials</div>
+        <h2 class="section-title">Trusted by Discerning Clients</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial reveal">
+          <div class="stars">★★★★★</div>
+          <blockquote>"The Rolls-Royce for our wedding was absolutely stunning. Every detail was perfect — from the ribbon decoration to the chauffeur's professionalism."</blockquote>
+          <div class="testimonial-author">
+            <div class="author-avatar">S</div>
+            <div>
+              <div class="author-name">Sarah & Ahmed</div>
+              <div class="author-role">Wedding Clients</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial reveal">
+          <div class="stars">★★★★★</div>
+          <blockquote>"Our corporate team relies on AURUM for all executive travel. Punctual, discreet, and consistently exceptional service."</blockquote>
+          <div class="testimonial-author">
+            <div class="author-avatar">R</div>
+            <div>
+              <div class="author-name">Rashid Khan</div>
+              <div class="author-role">CEO, Vertex Holdings</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial reveal">
+          <div class="stars">★★★★★</div>
+          <blockquote>"Airport pickup at 3 AM and they were there early with a smile. This is what true luxury service looks like."</blockquote>
+          <div class="testimonial-author">
+            <div class="author-avatar">M</div>
+            <div>
+              <div class="author-name">Maria Lopez</div>
+              <div class="author-role">Frequent Traveler</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">FAQ</div>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-sub">Everything you need to know before booking your luxury experience.</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button">
+            How far in advance should I book?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>For weddings and peak season (October–March), we recommend booking 4–6 weeks ahead. Corporate and airport transfers can often be arranged within 24 hours, subject to fleet availability. Last-minute requests are welcome — call our 24/7 hotline.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button">
+            What is your cancellation policy?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Free cancellation up to 7 days before your booking. Cancellations within 3–7 days incur a 25% fee. Within 72 hours, a 50% fee applies. We understand emergencies happen — contact our concierge team to discuss your situation.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button">
+            Do you provide services outside Lahore, Karachi, and Islamabad?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Yes. We regularly serve Murree, Nathia Gali, Faisalabad, Multan, and inter-city routes. Out-of-city bookings include fuel and chauffeur accommodation in the quoted price. Contact us for a custom inter-city quote.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button">
+            Can I inspect the vehicle before my wedding day?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Absolutely. We offer a complimentary viewing appointment at our Lahore showroom for wedding packages above PKR 100,000. You can see decoration samples, meet your assigned chauffeur, and confirm all details in person.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button">
+            What payment methods do you accept?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>We accept bank transfer, cash, and all major credit/debit cards. A 30% deposit secures your booking; the balance is due 48 hours before the event. Corporate clients can arrange net-30 invoicing with approved credit terms.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="cta">
+    <div class="cta-bg"></div>
+    <div class="container cta-inner reveal">
+      <h2>Ready to Experience Luxury?</h2>
+      <p>Book your premium ride today and discover why AURUM is the preferred choice for luxury car services.</p>
+      <a href="#contact" class="btn-primary">Get a Quote →</a>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Contact Us</div>
+        <h2 class="section-title">Reserve Your Premium Experience</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <h3>Let's Plan Your Journey</h3>
+          <p style="color:var(--text-muted);font-weight:300;">Our concierge team is available around the clock to craft your perfect luxury transport experience. Average response time: under 2 hours.</p>
+          <div class="contact-detail">
+            <div>
+              <strong>Phone / WhatsApp</strong>
+              +92 300 123 4567
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div>
+              <strong>Email</strong>
+              concierge@aurummotors.com
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div>
+              <strong>Head Office</strong>
+              42 MM Alam Road, Gulberg III, Lahore
+            </div>
+          </div>
+          <div class="contact-hours">
+            <h4>Operating Hours</h4>
+            <p>Concierge: 24/7 · Showroom: Mon–Sat 10AM–7PM<br />Emergency bookings accepted anytime</p>
+          </div>
+          <div class="coverage-tags">
+            <span class="coverage-tag">Lahore</span>
+            <span class="coverage-tag">Karachi</span>
+            <span class="coverage-tag">Islamabad</span>
+            <span class="coverage-tag">Murree</span>
+            <span class="coverage-tag">Faisalabad</span>
+            <span class="coverage-tag">Inter-City</span>
+          </div>
+        </div>
+        <form class="contact-form reveal" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <input type="text" placeholder="Full Name" required />
+            <input type="tel" placeholder="Phone Number" required />
+          </div>
+          <input type="email" placeholder="Email Address" required />
+          <div class="form-row">
+            <input type="date" placeholder="Event Date" required />
+            <select required>
+              <option value="" disabled selected>Select Service</option>
+              <option>Wedding Chauffeur</option>
+              <option>Airport Transfer</option>
+              <option>Corporate Travel</option>
+              <option>Special Event</option>
+              <option>Royal Wedding Package</option>
+              <option>Inter-City Transfer</option>
+            </select>
+          </div>
+          <select>
+            <option value="" disabled selected>Preferred Vehicle (Optional)</option>
+            <option>Rolls-Royce Phantom</option>
+            <option>Mercedes S-Class</option>
+            <option>BMW 7 Series</option>
+            <option>Range Rover</option>
+            <option>Bentley Continental GT</option>
+            <option>Not Sure — Advise Me</option>
+          </select>
+          <textarea placeholder="Tell us about your event — pickup location, number of guests, decoration preferences, special requests..."></textarea>
+          <button type="submit" class="btn-primary" style="justify-content:center;">Send Request →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <a href="#" class="logo">AURUM <span>Motors</span></a>
+      <p class="footer-copy">© 2026 AURUM Motors. Luxury Premium Car Services.</p>
+      <ul class="footer-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#fleet">Fleet</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById("nav");
+    const menuToggle = document.getElementById("menuToggle");
+
+    window.addEventListener("scroll", () => {
+      nav.classList.toggle("scrolled", window.scrollY > 50);
+    });
+
+    menuToggle.addEventListener("click", () => {
+      nav.classList.toggle("open");
+    });
+
+    const reveals = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+    reveals.forEach((el) => observer.observe(el));
+
+    document.querySelectorAll(".faq-question").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = btn.parentElement;
+        const isOpen = item.classList.contains("open");
+        document.querySelectorAll(".faq-item").forEach((i) => i.classList.remove("open"));
+        if (!isOpen) item.classList.add("open");
+      });
+    });
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      alert("Thank you! Our concierge team will contact you shortly.");
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
