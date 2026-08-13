@@ -8,6 +8,10 @@ A premium, elegant, and fully responsive landing page designed for a luxury chau
 * **Interactive Elements:** Smooth scrolling, sticky transparent-to-solid navigation bar, hover animations, and functional FAQ accordions.
 * **Complete Layout:** Includes Hero Section, Our Story, Services, Fleet Showcase, Pricing Packages, Amenities, Testimonials, and a Contact Form.
 
+<img width="1280" height="3090" alt="Untitled design" src="https://github.com/user-attachments/assets/568bb50d-2a0e-44f9-8c51-6065c3e071b8" />
+
+
+
 ## 🛠️ Technologies Used
 * **HTML5:** Semantic structure.
 * **CSS3:** Custom styling using Flexbox, CSS Grid, variables, and keyframe animations (No external framework used).
